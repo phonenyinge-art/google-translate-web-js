@@ -19,7 +19,7 @@ Copy or link this folder into your agent's skills folder, for example:
 Or just open [`examples/translate-buttons.html`](examples/translate-buttons.html) in a browser (serve it over `http://`, not `file://`).
 
 ## Status
-Sections A (dropdown) and B (own buttons) were tested in Chromium on 2026-12-29. The React, WordPress, app-wrapper and full-CSP sections are written from platform documentation and are **not yet tested**: see "Tested facts" at the end of `SKILL.md`.
+Sections A (dropdown) and B (own buttons) were tested in Chromium on 2026-12-29, and the widget was reported working in an Electron app and an Android APK web view. The React, WordPress, Tauri, Capacitor, iOS and full-CSP parts are written from platform documentation and are **not yet tested**: see "Tested facts" at the end of `SKILL.md`.
 
 Google no longer officially supports this widget for new sites. It still works, but may change or stop without warning. It gives no SEO benefit, needs internet, and sends page text to Google. Do not use it on pages with personal data.
 

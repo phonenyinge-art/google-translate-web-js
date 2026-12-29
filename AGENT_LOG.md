@@ -1,5 +1,11 @@
 # Agent Log: google-translate-web-js skill
 
+## 2026-12-29 (+07) | Claude Code, Claude Opus 5.5 | Record Electron and APK test results
+- Asked: owner reports the skill works in their Electron app and Android APK.
+- Done: SKILL.md section E status and "Tested facts", README Status, CODE_INDEX row updated to say Electron and APK web view work (owner-reported).
+- Verified: owner's own test; not re-run by the agent, wrapper settings used were not recorded.
+- Open: React, WordPress, Tauri/WebView2, Capacitor/Cordova, iOS and full CSP still untested.
+
 ## 2026-12-29 (+07) | Claude Code, Claude Opus 5.5 | Publish skill as a public repo
 - Asked: put the skill in a public repo so anyone can use it.
 - Done: made the examples generic (no business or organisation names, no local paths); added README.md, LICENSE (MIT), .gitignore; public GitHub repo google-translate-web-js created and pushed.

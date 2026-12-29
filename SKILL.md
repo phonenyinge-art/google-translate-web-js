@@ -228,7 +228,7 @@ After client-side route changes, new content is translated as it appears, but te
 - Caching or optimisation plugins may defer or combine the script: exclude `translate_a/element.js` and the inline init script.
 
 ## E. Apps: Electron, .exe, .apk, iOS
-The widget runs inside any web view that has internet, JavaScript and cookies. Status: the code above was tested only in a Chromium browser. The wrapper settings below are standard platform settings, **not yet tested with this widget**: test each new wrapper before relying on it.
+The widget runs inside any web view that has internet, JavaScript and cookies. Status (2026-12-29): the widget was reported working by the author in an **Electron** app and an **Android APK** web view. Tauri/WebView2, Capacitor/Cordova and iOS are **not yet tested**. Test each new wrapper before relying on it.
 
 General rules for every app shell:
 - Serve the HTML from an `http(s)` origin or a registered secure custom scheme, **not `file://`**. Cookies usually do not work on `file://`, so the language choice is lost (section B's `localStorage` copy helps, but a real origin is safer).
@@ -321,4 +321,5 @@ frame-src   'self' https://translate.google.com https://translate.googleapis.com
 - `class="notranslate"` and `translate="no"` both kept text unchanged.
 - Section A (code copied from this file) passed: dropdown offers th/my, switching translates, toolbar pushes body 40px.
 - Section B (code copied from this file) passed: th, th → my, reload keeps my, cookie deleted + reload re-applies my from `localStorage`, en resets and clears cookie and storage, phone width OK, unreachable script URL leaves the buttons hidden and the page usable.
-- Not tested yet: section C (React), D (WordPress), E (app wrappers), F (full CSP). Test before relying on them, then add the result here.
+- Electron app and Android APK web view: reported working by the author (2026-12-29; exact wrapper settings not recorded).
+- Not tested yet: section C (React), D (WordPress), Tauri/WebView2, Capacitor/Cordova and iOS in section E, F (full CSP). Test before relying on them, then add the result here.
