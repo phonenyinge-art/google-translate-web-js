@@ -1,0 +1,27 @@
+# google-translate-web-js
+
+An AI agent skill (Claude Code, Codex, Copilot, Antigravity and other agents that read `SKILL.md`) for adding a **free language switcher with no API key** to any HTML screen, using Google's Website Translator script.
+
+It covers:
+- the basic Google dropdown
+- your own language buttons, with Google's toolbar hidden, the choice remembered (cookie + `localStorage`) and a reset to the original language
+- protecting text from translation (`translate="no"`, `notranslate`)
+- React / Next.js (including the `removeChild` crash), WordPress
+- HTML apps in Electron, Tauri / WebView2 (.exe), Android WebView / Capacitor (.apk) and iOS web views
+- the CSP hosts to allow, privacy limits, Burmese/Thai notes and a test checklist
+
+## Install
+Copy or link this folder into your agent's skills folder, for example:
+```
+~/.claude/skills/google-translate-web-js/SKILL.md
+~/.agents/skills/google-translate-web-js/SKILL.md
+```
+Or just open [`examples/translate-buttons.html`](examples/translate-buttons.html) in a browser (serve it over `http://`, not `file://`).
+
+## Status
+Sections A (dropdown) and B (own buttons) were tested in Chromium on 2026-12-29. The React, WordPress, app-wrapper and full-CSP sections are written from platform documentation and are **not yet tested**: see "Tested facts" at the end of `SKILL.md`.
+
+Google no longer officially supports this widget for new sites. It still works, but may change or stop without warning. It gives no SEO benefit, needs internet, and sends page text to Google. Do not use it on pages with personal data.
+
+## License
+MIT. Not affiliated with Google. "Google Translate" is a trademark of Google LLC.

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translate buttons</title>
+<style>
+  /* Hide Google's own UI (selectors checked 2026-12-29; they can change: re-check in DevTools) */
+  #google_translate_element { display: none; }                         /* Google dropdown */
+  body > .skiptranslate, iframe.skiptranslate { display: none !important; } /* top toolbar + popups */
+  body { top: 0 !important; }                                           /* undo the 40px push */
+  #goog-gt-tt { display: none !important; }                             /* "original text" tooltip */
+  .lang-switch[hidden] { display: none; }
+  .lang-switch button { font: inherit; padding: 6px 12px; cursor: pointer; }
+  .lang-switch button[aria-pressed="true"] { font-weight: 700; outline: 2px solid currentColor; }
+</style>
+</head>
+<body>
+<nav class="lang-switch notranslate" translate="no" hidden aria-label="Language">
+  <button type="button" data-lang="en">English</button>
+  <button type="button" data-lang="th">ไทย</button>
+  <button type="button" data-lang="my">မြန်မာ</button>
+</nav>
+<h1>Welcome to our website</h1>
+<p>We help you find what you need, quickly and simply.</p>
+<div id="google_translate_element"></div>
+<script>
+(function () {
+  var PAGE_LANG = "en";       // language the page is written in
+  var LANGS = "en,th,my";     // languages offered (must match the buttons)
+  var STORE = "gt-lang";      // localStorage key: backup for web views that drop cookies
+
+  function cookieLang() {
+    var m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]*\/([^;]+)/);
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+  function savedLang() { try { return localStorage.getItem(STORE); } catch (e) { return null; } }
+  function saveLang(l) {
+    try { l === PAGE_LANG ? localStorage.removeItem(STORE) : localStorage.setItem(STORE, l); } catch (e) {}
+  }
+  function currentLang() { return cookieLang() || savedLang() || PAGE_LANG; }
+  function clearCookie() {
+    var host = location.hostname, past = "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+    document.cookie = "googtrans" + past;
+    if (host) {
+      document.cookie = "googtrans" + past + "; domain=" + host;
+      document.cookie = "googtrans" + past + "; domain=." + host.replace(/^www\./, "");
+    }
+  }
+  function markActive(lang) {
+    document.querySelectorAll(".lang-switch [data-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    });
+  }
+  function applyWhenReady(lang, tries) {   // drive Google's hidden <select>
+    var combo = document.querySelector("select.goog-te-combo");
+    if (combo && combo.options.length > 1) {
+      combo.value = lang;
+      combo.dispatchEvent(new Event("change"));
+    } else if ((tries || 0) < 50) {
+      setTimeout(function () { applyWhenReady(lang, (tries || 0) + 1); }, 100);
+    }
+  }
+  function setLang(lang) {
+    if (lang === currentLang()) return;
+    saveLang(lang);
+    markActive(lang);
+    if (lang === PAGE_LANG) { clearCookie(); location.reload(); return; } // back to original
+    applyWhenReady(lang);                                                 // no reload needed
+  }
+
+  window.googleTranslateElementInit = function () {
+    new google.translate.TranslateElement(
+      { pageLanguage: PAGE_LANG, includedLanguages: LANGS, autoDisplay: false },
+      "google_translate_element"
+    );
+    var want = currentLang();
+    if (want !== PAGE_LANG && !cookieLang()) applyWhenReady(want); // cookie lost: re-apply from storage
+    var nav = document.querySelector(".lang-switch");
+    nav.hidden = false;           // buttons appear only when the widget really loaded
+    markActive(want);
+    nav.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-lang]");
+      if (b) setLang(b.dataset.lang);
+    });
+  };
+
+  if (!document.querySelector('script[src*="translate_a/element.js"]')) {
+    var s = document.createElement("script");
+    s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    s.async = true;
+    s.onerror = function () { /* offline or blocked: buttons stay hidden, page stays usable */ };
+    document.body.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
