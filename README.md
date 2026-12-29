@@ -11,12 +11,15 @@ It covers:
 - the CSP hosts to allow, privacy limits, Burmese/Thai notes and a test checklist
 
 ## Install
-Copy or link this folder into your agent's skills folder, for example:
+**Full guide for every agent: [INSTALL.md](INSTALL.md)**: Claude Code, Claude.ai, OpenAI Codex, GitHub Copilot, Gemini CLI, Google Antigravity, Cursor, plus ChatGPT, Windsurf, Cline and Aider. It has Windows and macOS/Linux commands and example requests.
+
+Quickest (Claude Code):
+```bash
+git clone https://github.com/phonenyinge-art/google-translate-web-js ~/.claude/skills/google-translate-web-js
 ```
-~/.claude/skills/google-translate-web-js/SKILL.md
-~/.agents/skills/google-translate-web-js/SKILL.md
-```
-Or just open [`examples/translate-buttons.html`](examples/translate-buttons.html) in a browser (serve it over `http://`, not `file://`).
+Claude.ai: download `google-translate-web-js.zip` from [Releases](https://github.com/phonenyinge-art/google-translate-web-js/releases/latest) and upload it under **Customize > Skills** (steps in [INSTALL.md](INSTALL.md#claudeai-and-the-claude-desktop-chat)).
+
+Want to see it first? Open [`examples/translate-buttons.html`](examples/translate-buttons.html) in a browser (serve it over `http://`, not `file://`).
 
 ## Status
 Sections A (dropdown) and B (own buttons) were tested in Chromium on 2026-12-29, and the widget was reported working in an Electron app and an Android APK web view. The React, WordPress, Tauri, Capacitor, iOS and full-CSP parts are written from platform documentation and are **not yet tested**: see "Tested facts" at the end of `SKILL.md`.
